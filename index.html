@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PEX.ai</title>
+  <meta name="description" content="PEX.ai — chat, code help, and image generation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-a"></div>
+  <div class="bg-glow bg-glow-b"></div>
+
+  <div class="app" id="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <div class="brand-row">
+          <div class="brand-mark" id="brandLogoWrap" aria-hidden="true">
+            <img src="logo.webp" alt="" class="brand-logo-img" />
+            <span class="logo-breath-dot"></span>
+          </div>
+          <div class="brand-name">
+            <span class="brand-pex">PEX</span><span class="brand-ai">.ai</span>
+          </div>
+        </div>
+
+        <button class="new-chat-btn" id="newChatBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+          <span>New chat</span>
+        </button>
+      </div>
+
+      <div class="sidebar-section-label">Chats</div>
+      <div class="chat-list" id="chatList"></div>
+
+      <div class="sidebar-bottom">
+        <button class="side-action" id="openSettingsBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="18" height="18" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1 1 0 0 0 .2 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1 1 0 0 0-1.8.2 1 1 0 0 0-.2.6V21a2 2 0 0 1-4 0v-.1a1 1 0 0 0-1.8-.2 1 1 0 0 0-1.8.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1 1 0 0 0-.2-1.8 1 1 0 0 0-.6-.2H3a2 2 0 0 1 0-4h.1a1 1 0 0 0 .2-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1 1 0 0 0 1.8-.2 1 1 0 0 0 .2-.6V3a2 2 0 0 1 4 0v.1a1 1 0 0 0 1.8.2 1 1 0 0 0 1.8-.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1 1 0 0 0 .2 1.8 1 1 0 0 0 .6.2H21a2 2 0 0 1 0 4h-.1a1 1 0 0 0-.2 1.8z"/>
+          </svg>
+          <span>Settings</span>
+        </button>
+        <button class="side-action side-action-danger" id="clearDataBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="18" height="18" aria-hidden="true">
+            <path d="M3 6h18M8 6V4h8v2M7 6l1 14h8l1-14"/>
+          </svg>
+          <span>Clear local data</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Mobile sidebar overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+              <path d="M4 7h16M4 12h16M4 17h16"/>
+            </svg>
+          </button>
+          <div class="topbar-title-wrap">
+            <div class="topbar-title" id="topbarTitle">New chat</div>
+            <div class="topbar-sub">Chat • Code • Images</div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="model-pill" title="PEX model">
+            <span class="model-pill-dot"></span>
+            <span class="model-pill-name">PEX 1.0</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="chat-area" id="chatArea">
+        <!-- Empty / hero state -->
+        <div class="empty-state" id="emptyState">
+          <div class="hero-logo-wrap" id="heroLogo">
+            <div class="hero-logo-glow"></div>
+            <img src="logo.webp" alt="PEX logo" class="hero-logo" />
+            <span class="logo-breath-dot hero-breath-dot"></span>
+          </div>
+          <p class="hero-kicker">PEX.AI</p>
+          <h1 class="hero-title">What do you want to <span class="hero-title-accent">make?</span></h1>
+          <p class="hero-sub">Ask anything. PEX can chat, help with code, and generate images.</p>
+
+          <div class="suggestions" id="suggestions">
+            <button class="suggestion" type="button" data-prompt="Make a cool neon gaming logo image with the name PEX.">
+              <span class="suggestion-icon">✦</span>
+              <span class="suggestion-text">
+                <span class="suggestion-title">Generate an image</span>
+                <span class="suggestion-desc">Make a logo, wallpaper, or art</span>
+              </span>
+            </button>
+            <button class="suggestion" type="button" data-prompt="Write a Roblox Studio coin system script with leaderstats and a coin pickup.">
+              <span class="suggestion-icon">&lt;/&gt;</span>
+              <span class="suggestion-text">
+                <span class="suggestion-title">Write some code</span>
+                <span class="suggestion-desc">Roblox, Python, JS, websites, more</span>
+              </span>
+            </button>
+            <button class="suggestion" type="button" data-prompt="Explain what an API is in simple words.">
+              <span class="suggestion-icon">?</span>
+              <span class="suggestion-text">
+                <span class="suggestion-title">Ask a question</span>
+                <span class="suggestion-desc">Get a simple, clear answer</span>
+              </span>
+            </button>
+            <button class="suggestion" type="button" data-prompt="Hey PEX, what's up?">
+              <span class="suggestion-icon">☺</span>
+              <span class="suggestion-text">
+                <span class="suggestion-title">Just chat</span>
+                <span class="suggestion-desc">Talk like a normal bot</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Messages -->
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </div>
+
+      <!-- Composer -->
+      <div class="composer-wrap">
+        <div class="composer" id="composer">
+          <div class="attachments" id="attachments"></div>
+          <div class="composer-row">
+            <button class="icon-btn attach-btn" id="attachBtn" type="button" title="Attach file" aria-label="Attach file">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="20" height="20">
+                <path d="M21.44 11.05l-9.19 9.19a6 6 0 1 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 1 1-2.83-2.83l8.49-8.48"/>
+              </svg>
+            </button>
+            <input type="file" id="fileInput" multiple hidden accept="image/*,.txt,.md,.lua,.luau,.js,.ts,.html,.css,.json,.py,.rb,.java,.c,.cpp,.cs,.php,.xml,.yaml,.yml,.sql,.sh" />
+            <textarea id="userInput" class="composer-input" rows="1" placeholder="Ask PEX anything..." spellcheck="false"></textarea>
+            <button class="send-btn" id="sendBtn" type="button" aria-label="Send">
+              <svg class="send-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                <path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+              </svg>
+              <svg class="stop-icon" viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                <rect x="7" y="7" width="10" height="10" rx="2"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <p class="composer-note">PEX is built in. It can chat, help with code, and generate simple images.</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- Settings modal -->
+  <div class="modal-overlay" id="settingsModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title" id="settingsTitle">Settings</h2>
+          <p class="modal-sub">Saved in this browser only.</p>
+        </div>
+        <button class="icon-btn modal-close" id="closeSettingsBtn" type="button" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <label class="field">
+          <span class="field-label">Display name</span>
+          <input type="text" id="settingUserName" class="field-input" placeholder="You" maxlength="40" />
+        </label>
+        <label class="field">
+          <span class="field-label">PEX model</span>
+          <select id="modelSelect" class="field-input">
+            <option value="pex-1" selected>PEX 1.0</option>
+          </select>
+        </label>
+        <label class="field field-row">
+          <span class="field-label">Enter sends message</span>
+          <input type="checkbox" id="settingEnterSend" class="toggle" checked />
+        </label>
+        <label class="field field-row">
+          <span class="field-label">Show timestamps</span>
+          <input type="checkbox" id="settingShowTimestamps" class="toggle" checked />
+        </label>
+        <div class="field">
+          <span class="field-label">Data</span>
+          <div class="field-actions">
+            <button class="btn-secondary" id="exportChatBtn" type="button">Export chat</button>
+            <button class="btn-secondary btn-danger" id="clearChatsBtn" type="button">Clear chats</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-primary" id="saveSettingsBtn" type="button">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
